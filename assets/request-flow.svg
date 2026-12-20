@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 880 244" width="880" height="244" role="img" aria-labelledby="title desc">
+  <title id="title">Two reads of GET /api/project</title>
+  <desc id="desc">Node.js checks Redis. On a miss it reads MongoDB and saves the result in Redis. On a hit it returns the cached result to the browser.</desc>
+  <style>
+    text { font: 600 20px system-ui, sans-serif; fill: #f4f4ff }
+    .header text { font: 600 20px ui-monospace, Consolas, monospace }
+    .packet, .miss, .hit { opacity: 0 }
+    @media (max-width: 550px) {
+      text, .header text { font-size: 29px }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .still { display: none }
+      .packet { animation: trace 12s linear infinite }
+      .miss { animation: miss 12s linear infinite }
+      .hit { animation: hit 12s linear infinite }
+      .database { animation: bypass 12s linear infinite }
+    }
+    /* The first read populates Redis. The next read skips MongoDB. */
+    @keyframes trace {
+      0%, 59%, 64%, 96%, 100% { transform: translate(110px, 145px); opacity: 0 }
+      2%, 57%, 66%, 94% { transform: translate(150px, 145px); opacity: 1 }
+      8%, 20%, 44%, 51%, 72%, 88% { transform: translate(330px, 145px) }
+      14%, 48%, 80% { transform: translate(550px, 145px) }
+      22%, 42% { transform: translate(330px, 79px) }
+      30%, 34% { transform: translate(770px, 79px) }
+      32% { transform: translate(770px, 145px) }
+    }
+    @keyframes miss { 0%, 59%, 100% { opacity: 1 } 63%, 97% { opacity: 0 } }
+    @keyframes hit { 0%, 60%, 100% { opacity: 0 } 64%, 96% { opacity: 1 } }
+    @keyframes bypass { 0%, 60%, 100% { opacity: 1 } 64%, 96% { opacity: .38 } }
+  </style>
+
+  <defs>
+    <linearGradient id="night" x2="1" y2=".4">
+      <stop stop-color="#0a0b14"/><stop offset="1" stop-color="#191837"/>
+    </linearGradient>
+    <pattern id="grid" width="64" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 16 32 0 64 16 32 32Z" fill="none" stroke="#9589ff" stroke-opacity=".075"/>
+    </pattern>
+    <linearGradient id="ivory" x2=".25" y2="1">
+      <stop stop-color="#fff9ea"/><stop offset="1" stop-color="#c8b9b0"/>
+    </linearGradient>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#66639a"/><stop offset="1" stop-color="#2c294c"/>
+    </linearGradient>
+    <linearGradient id="ruby" x2=".8" y2="1">
+      <stop stop-color="#ff898d"/><stop offset="1" stop-color="#ef3f61"/>
+    </linearGradient>
+    <linearGradient id="glass">
+      <stop stop-color="#11645e"/><stop offset=".22" stop-color="#39c598"/>
+      <stop offset=".55" stop-color="#229d87"/><stop offset="1" stop-color="#104347"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#71ffdc" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#71ffdc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="880" height="244" rx="16" fill="url(#night)"/>
+  <rect y="54" width="880" height="190" rx="16" fill="url(#grid)"/>
+  <path d="M0 54H880" stroke="#33324c"/>
+  <g class="header">
+    <text x="27" y="36"><tspan fill="#5cf8ce">GET</tspan> /api/project</text>
+    <g text-anchor="end">
+      <text x="852" y="36" class="still">Cache lookup</text>
+      <text x="852" y="36" class="miss"><tspan fill="#c3aaff">01</tspan> Cache miss</text>
+      <text x="852" y="36" class="hit"><tspan fill="#5cf8ce">02</tspan> Cache hit</text>
+    </g>
+  </g>
+
+  <!-- The API talks to both stores directly. -->
+  <g fill="none" stroke-width="3">
+    <path d="M110 145H550" stroke="#407578"/>
+    <path d="M330 108V79H770V102" stroke="#8274c8" class="database"/>
+  </g>
+  <g class="packet">
+    <circle r="21" fill="url(#light)"/>
+    <circle r="6" fill="#dcfffa" stroke="#48ffcd" stroke-width="2"/>
+  </g>
+
+  <!-- Terminal -->
+  <g transform="translate(110 145)">
+    <ellipse cy="40" rx="55" ry="8" fill="#05060c"/>
+    <path d="M-26 32H27L39 39Q39 43 34 43H-35Q-40 43-39 39Z" fill="#958677"/>
+    <path d="M-28 30H28L38 38H-38Z" fill="url(#ivory)"/>
+    <path d="M-33-36H26Q33-36 42-27V19Q42 27 33 27H-33Z" fill="#9b8d89"/>
+    <rect x="-45" y="-36" width="78" height="63" rx="8" fill="url(#ivory)" stroke="#fcf5ed"/>
+    <rect x="-38" y="-29" width="64" height="43" rx="6" fill="#0c2126" stroke="#ab9e93" stroke-width="2"/>
+    <path d="m-21-16 10 8-10 8M-5 0H9M-11 35H8" stroke="#50ffcd" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M5 21H24" stroke="#675c61" stroke-width="3"/>
+    <circle cx="-32" cy="21" r="2" fill="#138972"/>
+  </g>
+
+  <!-- Application server -->
+  <g transform="translate(330 145)">
+    <ellipse cy="39" rx="57" ry="9" fill="#07080f"/>
+    <g id="server">
+      <path d="M-46 19 -32 6H32L46 19V32Q46 38 40 38H-40Q-46 38-46 32Z" fill="#25233e" stroke="#736ba5"/>
+      <path d="M-45 19 -31 6H32L45 19Z" fill="#8a88c9"/>
+      <rect x="-46" y="17" width="92" height="20" rx="5" fill="url(#metal)" stroke="#847fc1"/>
+      <path d="M-36 27H-10" stroke="#d2b8ff" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="29" cy="27" r="3.3" fill="#65ffcf"/>
+      <circle cx="18" cy="27" r="3.3" fill="#1e1d39"/>
+    </g>
+    <use xlink:href="#server" y="-23"/>
+    <use xlink:href="#server" y="-46"/>
+  </g>
+
+  <!-- Redis -->
+  <g transform="translate(550 145)">
+    <ellipse cy="39" rx="54" ry="9" fill="#090913"/>
+    <g id="layer">
+      <path d="M-46 17H46V27L0 44-46 27Z" fill="#9c1b41"/>
+      <path d="M-46 17 0 31V44L-46 27Z" fill="#c83050"/>
+      <path d="M-46 17 0 0 46 17 0 34Z" fill="url(#ruby)" stroke="#ff9f9e" stroke-linejoin="round"/>
+    </g>
+    <use xlink:href="#layer" y="-19"/>
+    <use xlink:href="#layer" y="-38"/>
+    <g fill="#fff5e9">
+      <ellipse cx="-15" cy="-20" rx="9" ry="4"/>
+      <path d="m-11-29 9 1 4-4 2 4 10 1-10 2-3 3-4-4Z M-10-14H9L0-10Z"/>
+    </g>
+    <path d="m11-21 12-4 11 4-11 4Z" fill="#94183e"/>
+  </g>
+
+  <!-- MongoDB -->
+  <g class="database">
+    <g transform="translate(770 145)">
+      <ellipse cy="37" rx="50" ry="11" fill="#090913"/>
+      <g id="disk">
+        <path d="M-39 8H39V28A39 12 0 0 1-39 28Z" fill="url(#glass)" stroke="#5bdbb5"/>
+        <ellipse cy="8" rx="39" ry="12" fill="#163b44" stroke="#70ffce"/>
+        <circle cx="-27" cy="26" r="2.4" fill="#baffea"/>
+      </g>
+      <use xlink:href="#disk" y="-20"/>
+      <use xlink:href="#disk" y="-40"/>
+      <ellipse cy="-32" rx="39" ry="12" fill="#54d4b2" stroke="#a1ffe0"/>
+      <ellipse cy="-32" rx="29" ry="8" fill="none" stroke="#238a7a"/>
+      <path d="M0-18Q-23 6 0 21Q23 6 0-18" fill="#e0fff6"/>
+      <path d="M0-15V25" stroke="#62ddb0" stroke-width="2"/>
+    </g>
+  </g>
+
+  <g text-anchor="middle">
+    <text x="110" y="222">Client</text>
+    <text x="330" y="222">Node.js</text>
+    <text x="550" y="222">Redis</text>
+    <text x="770" y="222">MongoDB</text>
+  </g>
+</svg>
